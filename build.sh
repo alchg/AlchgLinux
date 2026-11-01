@@ -321,10 +321,16 @@ menuentry "Arch Linux (${arch}, \${archiso_platform}, Copy to RAM)" --class arch
     initrd /${base}/boot/${arch}/initramfs-linux.img
 }
 
-if [ "\${grub_platform}" == 'efi' -a "\${grub_cpu}" == 'x86_64' -a -f '/boot/memtest86+/memtest.efi' ]; then
+if [ "\${grub_platform}" == 'efi' -a "\${grub_cpu}" == 'i386' -a -f '/boot/memtest86+/memtest86ia32.efi' ]; then
     menuentry 'Run Memtest86+ (RAM test)' --class memtest86 --class gnu --class tool {
         set gfxpayload=800x600,1024x768
-        linux /boot/memtest86+/memtest.efi
+        linux /boot/memtest86+/memtest86ia32.efi
+    }
+fi
+if [ "\${grub_platform}" == 'efi' -a "\${grub_cpu}" == 'x86_64' -a -f '/boot/memtest86+/memtest86x64.efi' ]; then
+    menuentry 'Run Memtest86+ (RAM test)' --class memtest86 --class gnu --class tool {
+        set gfxpayload=800x600,1024x768
+        linux /boot/memtest86+/memtest86x64.efi
     }
 fi
 if [ "\${grub_platform}" == 'pc' -a -f '/boot/memtest86+/memtest' ]; then
@@ -401,10 +407,16 @@ menuentry "Arch Linux (${arch}, \${archiso_platform}, Copy to RAM)" --class arch
     initrd /${base}/boot/${arch}/initramfs-linux.img
 }
 
-if [ "\${grub_platform}" == 'efi' -a "\${grub_cpu}" == 'x86_64' -a -f '/boot/memtest86+/memtest.efi' ]; then
+if [ "\${grub_platform}" == 'efi' -a "\${grub_cpu}" == 'i386' -a -f '/boot/memtest86+/memtest86ia32.efi' ]; then
     menuentry 'Run Memtest86+ (RAM test)' --class memtest86 --class gnu --class tool {
         set gfxpayload=800x600,1024x768
-        linux /boot/memtest86+/memtest.efi
+        linux /boot/memtest86+/memtest86ia32.efi
+    }
+fi
+if [ "\${grub_platform}" == 'efi' -a "\${grub_cpu}" == 'x86_64' -a -f '/boot/memtest86+/memtest86x64.efi' ]; then
+    menuentry 'Run Memtest86+ (RAM test)' --class memtest86 --class gnu --class tool {
+        set gfxpayload=800x600,1024x768
+        linux /boot/memtest86+/memtest86x64.efi
     }
 fi
 if [ "\${grub_platform}" == 'pc' -a -f '/boot/memtest86+/memtest' ]; then
@@ -569,7 +581,9 @@ mcopy -i "${efibootimg}" "${rootfs}/usr/share/edk2-shell/x64/Shell_Full.efi" ::/
 
 install -d -m 0755 -- "${isofs}/boot/memtest86+/"
 
-install -m 0644 -- "${rootfs}/boot/memtest86+/memtest.efi" "${isofs}/boot/memtest86+/memtest.efi"
+install -m 0644 -- "${rootfs}/boot/memtest86+/memtest86ia32.efi" "${isofs}/boot/memtest86+/memtest86ia32.efi"
+
+install -m 0644 -- "${rootfs}/boot/memtest86+/memtest86x64.efi" "${isofs}/boot/memtest86+/memtest86x64.efi"
 
 install -m 0644 -- "${rootfs}/usr/share/licenses/spdx/GPL-2.0-only.txt" "${isofs}/boot/memtest86+/LICENSE"
 
